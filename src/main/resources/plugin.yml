@@ -1,0 +1,4 @@
+name: graveKeeper
+version: '1.0-SNAPSHOT'
+main: org.maks.graveKeeper.GraveKeeper
+api-version: '1.20'
