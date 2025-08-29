@@ -2,3 +2,28 @@ name: graveKeeper
 version: '1.0-SNAPSHOT'
 main: org.maks.graveKeeper.GraveKeeper
 api-version: '1.20'
+description: A knowledge system plugin for tracking mob family kill statistics and bonuses
+author: Maks
+website: https://github.com/maks/graveKeeper
+
+depend: [MythicMobs]
+
+commands:
+  grave_keeper:
+    description: Opens the Grave Keeper GUI to view mob kill statistics and trophies
+    usage: /grave_keeper
+    permission: gravekeeper.use
+    aliases: [gk, gravekeeper]
+
+permissions:
+  gravekeeper.*:
+    description: Gives access to all gravekeeper commands
+    children:
+      gravekeeper.use: true
+      gravekeeper.admin: true
+  gravekeeper.use:
+    description: Allows player to use the grave_keeper command and GUI
+    default: false
+  gravekeeper.admin:
+    description: Allows access to administrative commands like reload
+    default: op
