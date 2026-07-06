@@ -1,0 +1,306 @@
+# DAEDALUS ETERNAL LABYRINTH - T4 DUNGEON MOBS
+# Level 75 Dungeon - Mechanical/Ancient Theme
+# Designed for players around level 75-80
+
+# =====================================
+# NORMAL MOBS
+# =====================================
+
+bronze_automaton:
+  Type: ZOMBIE
+  Display: '&lBronze Automaton &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 3800
+  Damage: 420
+  Options:
+    FollowRange: 15
+    MovementSpeed: 0.25
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: daedalus-labyrinth
+  Group: daedalus-labyrinth
+  Equipment:
+    - IRON_HELMET HEAD
+    - IRON_CHESTPLATE CHEST
+    - IRON_SWORD HAND
+  Drops:
+    - mobs_t3_t4_drops
+    - t4_normal_elite_drops
+  Skills:
+    - skill{s=MechanicalStrike} @self ~onTimer:180
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+labyrinth_guardian:
+  Type: ZOMBIE
+  Display: '&lLabyrinth Guardian &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 4400
+  Damage: 480
+  Options:
+    FollowRange: 15
+    MovementSpeed: 0.28
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: daedalus-labyrinth
+  Group: daedalus-labyrinth
+  Equipment:
+    - DIAMOND_HELMET HEAD
+    - DIAMOND_CHESTPLATE CHEST
+    - DIAMOND_LEGGINGS LEGS
+    - DIAMOND_SWORD HAND
+  Drops:
+    - mobs_t3_t4_drops
+    - t4_normal_elite_drops
+  Skills:
+    - skill{s=GearTrap} @self ~onTimer:160
+    - skill{s=MechanicalStrike} @self ~onTimer:200
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+ancient_construct:
+  Type: ZOMBIE
+  Display: '&lAncient Construct &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 5200
+  Damage: 540
+  Options:
+    FollowRange: 15
+    MovementSpeed: 0.22
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: daedalus-labyrinth
+  Group: daedalus-labyrinth
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_AXE HAND
+  Drops:
+    - mobs_t3_t4_drops
+    - t4_normal_elite_drops
+  Skills:
+    - skill{s=AncientMagic} @self ~onTimer:170
+    - skill{s=GearTrap} @self ~onTimer:190
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+daedalus_creation:
+  Type: ZOMBIE
+  Display: '&lDaedalus Creation &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 6000
+  Damage: 600
+  Options:
+    FollowRange: 15
+    MovementSpeed: 0.26
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: daedalus-labyrinth
+  Group: daedalus-labyrinth
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_BOOTS FEET
+    - NETHERITE_SWORD HAND
+  Drops:
+    - mobs_t3_t4_drops
+    - t4_normal_elite_drops
+  Skills:
+    - skill{s=MechanicalStrike} @self ~onTimer:150
+    - skill{s=AncientMagic} @self ~onTimer:180
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+# =====================================
+# ELITE MOBS
+# =====================================
+
+master_artificer:
+  Type: ZOMBIE
+  Display: '&e&lMaster Artificer&r &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 9600
+  Damage: 800
+  Options:
+    FollowRange: 20
+    MovementSpeed: 0.3
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: daedalus-labyrinth
+  Group: daedalus-labyrinth
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_BOOTS FEET
+    - NETHERITE_SWORD HAND
+  Drops:
+    - mobs_t3_t4_drops
+    - t4_normal_elite_drops
+  Skills:
+    - skill{s=LabyrinthTrap} @self ~onTimer:220
+    - skill{s=GearTrap} @self ~onTimer:160
+    - skill{s=MechanicalStrike} @self ~onTimer:140
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+clockwork_titan:
+  Type: ZOMBIE
+  Display: '&e&lClockwork Titan&r &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 10800
+  Damage: 750
+  Options:
+    FollowRange: 20
+    MovementSpeed: 0.24
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: daedalus-labyrinth
+  Group: daedalus-labyrinth
+  Disguise: IRON_GOLEM
+  Drops:
+    - mobs_t3_t4_drops
+    - t4_normal_elite_drops
+  Skills:
+    - skill{s=MechanicalArmy} @self ~onTimer:280
+    - skill{s=LabyrinthTrap} @self ~onTimer:200
+    - skill{s=AncientMagic} @self ~onTimer:150
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+labyrinth_overseer:
+  Type: ZOMBIE
+  Display: '&e&lLabyrinth Overseer&r &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 12000
+  Damage: 850
+  Options:
+    FollowRange: 20
+    MovementSpeed: 0.27
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: daedalus-labyrinth
+  Group: daedalus-labyrinth
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_BOOTS FEET
+    - NETHERITE_AXE HAND
+  Drops:
+    - mobs_t3_t4_drops
+    - t4_normal_elite_drops
+  Skills:
+    - skill{s=MechanicalArmy} @self ~onTimer:250
+    - skill{s=LabyrinthTrap} @self ~onTimer:180
+    - skill{s=GearTrap} @self ~onTimer:160
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+# =====================================
+# MINI-BOSS
+# =====================================
+
+minotaur_mechanicus:
+  Type: ZOMBIE
+  Display: '&5&lMinotaur Mechanicus&r &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 32000
+  Damage: 1200
+  Options:
+    FollowRange: 25
+    MovementSpeed: 0.2
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    KnockbackResistance: 0.75
+    Despawn: CHUNK
+  Faction: daedalus-labyrinth
+  Group: daedalus-labyrinth
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_BOOTS FEET
+    - NETHERITE_AXE HAND
+  Drops:
+    - mobs_t3_t4_drops
+    - t4_mini_boss_boss_drops
+  Skills:
+    - skill{s=MechanicalRampage} @self ~onTimer:280
+    - skill{s=LabyrinthineSacrifice} @self ~onTimer:400
+    - skill{s=LabyrinthTrap} @self ~onTimer:180
+    - skill{s=MechanicalArmy} @self ~onTimer:200
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+# =====================================
+# MAIN BOSS
+# =====================================
+
+daedalus_master_architect:
+  Type: ZOMBIE
+  Display: '&4<&skull> &lDaedalus, Master Architect&r &4<&skull>'
+  Health: 75000
+  Damage: 1500
+  BossBar:
+    Enabled: true
+    Title: '&6<&skull> Daedalus, Master Architect - <mob.hp{round=0}> <&skull>'
+    Color: YELLOW
+    Style: SEGMENTED_12
+  Options:
+    FollowRange: 30
+    MovementSpeed: 0.25
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    KnockbackResistance: 0.85
+    Despawn: CHUNK
+  Faction: daedalus-labyrinth
+  Group: daedalus-labyrinth
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_BOOTS FEET
+    - NETHERITE_SWORD HAND
+  Drops:
+    - mobs_t3_t4_drops
+    - t4_mini_boss_boss_drops
+  Skills:
+    - skill{s=DaedalusWrath} @self ~onTimer:350
+    - skill{s=MechanicalRampage} @self ~onTimer:250
+    - skill{s=LabyrinthineSacrifice} @self ~onTimer:400
+    - skill{s=ArchitectsDesign} @self ~onTimer:300
+    - skill{s=MechanicalArmy} @self ~onTimer:280
+    - skill{s=LabyrinthTrap} @self ~onTimer:180
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat

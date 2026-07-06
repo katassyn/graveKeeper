@@ -38,8 +38,16 @@ public class MobFamilyManager {
     private void identifyBosses() {
         // Boss names from quests
         String[] bossNames = {
-                "grimmag", "arachna", "heredur", "bearach", "khalys",
-                "mortis", "herald", "sigrismarr", "medusa", "gorga"
+                "grimmor", "grimmag",
+                "araksha", "arachna",
+                "heredorn", "heredur",
+                "bearok", "bearach",
+                "kalith", "khalys",
+                "mortrix", "mortis",
+                "harbinger", "herald",
+                "sigrosmar", "sigrismarr",
+                "m`edara", "medusa",
+                "gorgra", "gorga"
         };
 
         String[] difficulties = {"_inf", "_hell", "_blood"};

@@ -134,25 +134,25 @@ public class MobKillListener implements Listener {
                 .replace("_blood", "");
 
         // Determine which boss and create appropriate trophy (always Tier I)
-        if (baseName.contains("grimmag")) {
+        if (baseName.contains("grimmor") || baseName.contains("grimmag")) {
             return createGrimmagTrophy();
-        } else if (baseName.contains("arachna")) {
+        } else if (baseName.contains("araksha") || baseName.contains("arachna")) {
             return createArachnaTrophy();
-        } else if (baseName.contains("heredur")) {
+        } else if (baseName.contains("heredorn") || baseName.contains("heredur")) {
             return createHeredurTrophy();
-        } else if (baseName.contains("bearach")) {
+        } else if (baseName.contains("bearok") || baseName.contains("bearach")) {
             return createBearachTrophy();
-        } else if (baseName.contains("khalys")) {
+        } else if (baseName.contains("kalith") || baseName.contains("khalys")) {
             return createKhalysTrophy();
-        } else if (baseName.contains("mortis")) {
+        } else if (baseName.contains("mortrix") || baseName.contains("mortis")) {
             return createMortisTrophy();
-        } else if (baseName.contains("herald")) {
+        } else if (baseName.contains("harbinger") || baseName.contains("herald")) {
             return createHeraldTrophy();
-        } else if (baseName.contains("sigrismarr")) {
+        } else if (baseName.contains("sigrosmar") || baseName.contains("sigrismarr")) {
             return createSigrismarrTrophy();
-        } else if (baseName.contains("medusa")) {
+        } else if (baseName.contains("m`edara") || baseName.contains("medusa")) {
             return createMedusaTrophy();
-        } else if (baseName.contains("gorga")) {
+        } else if (baseName.contains("gorgra") || baseName.contains("gorga")) {
             return createGorgaTrophy();
         }
 
@@ -162,7 +162,7 @@ public class MobKillListener implements Listener {
     private ItemStack createGrimmagTrophy() {
         ItemStack trophy = new ItemStack(Material.SKELETON_SKULL);
         ItemMeta meta = trophy.getItemMeta();
-        meta.setDisplayName(ChatColor.BLUE + "[ I ] " + ChatColor.RED + "Grimmag Trophy");
+        meta.setDisplayName(ChatColor.BLUE + "[ I ] " + ChatColor.RED + "Grimmor Trophy");
         meta.setLore(Arrays.asList(
                 ChatColor.GRAY + "Doubles gravekeeper bonuses for " + ChatColor.RED + ChatColor.BOLD + "FIRE" +
                         ChatColor.GRAY + " & " + ChatColor.DARK_GRAY + ChatColor.BOLD + "UNDEAD"
@@ -174,7 +174,7 @@ public class MobKillListener implements Listener {
     private ItemStack createArachnaTrophy() {
         ItemStack trophy = new ItemStack(Material.WITHER_SKELETON_SKULL);
         ItemMeta meta = trophy.getItemMeta();
-        meta.setDisplayName(ChatColor.BLUE + "[ I ] " + ChatColor.DARK_GREEN + "Arachna Trophy");
+        meta.setDisplayName(ChatColor.BLUE + "[ I ] " + ChatColor.DARK_GREEN + "Araksha Trophy");
         meta.setLore(Arrays.asList(
                 ChatColor.GRAY + "Doubles gravekeeper bonuses for " + ChatColor.DARK_GREEN + ChatColor.BOLD + "WILD" +
                         ChatColor.GRAY + " & " + ChatColor.DARK_PURPLE + ChatColor.BOLD + "POISON"
@@ -186,7 +186,7 @@ public class MobKillListener implements Listener {
     private ItemStack createHeredurTrophy() {
         ItemStack trophy = new ItemStack(Material.DRAGON_HEAD);
         ItemMeta meta = trophy.getItemMeta();
-        meta.setDisplayName(ChatColor.BLUE + "[ I ] " + ChatColor.DARK_BLUE + "King Heredur Trophy");
+        meta.setDisplayName(ChatColor.BLUE + "[ I ] " + ChatColor.DARK_BLUE + "King Heredorn Trophy");
         meta.setLore(Arrays.asList(
                 ChatColor.GRAY + "Doubles gravekeeper bonuses for " + ChatColor.DARK_GRAY + ChatColor.BOLD + "UNDEAD" +
                         ChatColor.GRAY + " & " + ChatColor.DARK_BLUE + ChatColor.BOLD + "WATER"
@@ -198,7 +198,7 @@ public class MobKillListener implements Listener {
     private ItemStack createBearachTrophy() {
         ItemStack trophy = new ItemStack(Material.PLAYER_HEAD);
         ItemMeta meta = trophy.getItemMeta();
-        meta.setDisplayName(ChatColor.BLUE + "[ I ] " + ChatColor.DARK_GREEN + "Bearach Trophy");
+        meta.setDisplayName(ChatColor.BLUE + "[ I ] " + ChatColor.DARK_GREEN + "Bearok Trophy");
         meta.setLore(Arrays.asList(
                 ChatColor.GRAY + "Doubles gravekeeper bonuses for " + ChatColor.DARK_GREEN + ChatColor.BOLD + "WILD" +
                         ChatColor.GRAY + " & " + ChatColor.DARK_PURPLE + ChatColor.BOLD + "POISON"
@@ -210,7 +210,7 @@ public class MobKillListener implements Listener {
     private ItemStack createKhalysTrophy() {
         ItemStack trophy = new ItemStack(Material.ZOMBIE_HEAD);
         ItemMeta meta = trophy.getItemMeta();
-        meta.setDisplayName(ChatColor.BLUE + "[ I ] " + ChatColor.GRAY + "Khalys Trophy");
+        meta.setDisplayName(ChatColor.BLUE + "[ I ] " + ChatColor.GRAY + "Kalith Trophy");
         meta.setLore(Arrays.asList(
                 ChatColor.GRAY + "Doubles gravekeeper bonuses for " + ChatColor.GRAY + ChatColor.BOLD + "SHADOW" +
                         ChatColor.GRAY + " & " + ChatColor.DARK_GRAY + ChatColor.BOLD + "UNDEAD"
@@ -222,7 +222,7 @@ public class MobKillListener implements Listener {
     private ItemStack createMortisTrophy() {
         ItemStack trophy = new ItemStack(Material.CREEPER_HEAD);
         ItemMeta meta = trophy.getItemMeta();
-        meta.setDisplayName(ChatColor.BLUE + "[ I ] " + ChatColor.DARK_GRAY + "Mortis Trophy");
+        meta.setDisplayName(ChatColor.BLUE + "[ I ] " + ChatColor.DARK_GRAY + "Mortrix Trophy");
         meta.setLore(Arrays.asList(
                 ChatColor.GRAY + "Doubles gravekeeper bonuses for " + ChatColor.DARK_GRAY + ChatColor.BOLD + "UNDEAD" +
                         ChatColor.GRAY + " & " + ChatColor.GRAY + ChatColor.BOLD + "SHADOW"
@@ -234,7 +234,7 @@ public class MobKillListener implements Listener {
     private ItemStack createHeraldTrophy() {
         ItemStack trophy = new ItemStack(Material.PIGLIN_HEAD);
         ItemMeta meta = trophy.getItemMeta();
-        meta.setDisplayName(ChatColor.BLUE + "[ I ] " + ChatColor.DARK_RED + "Herald Trophy");
+        meta.setDisplayName(ChatColor.BLUE + "[ I ] " + ChatColor.DARK_RED + "Harbinger Trophy");
         meta.setLore(Arrays.asList(
                 ChatColor.GRAY + "Doubles gravekeeper bonuses for " + ChatColor.GRAY + ChatColor.BOLD + "SHADOW" +
                         ChatColor.GRAY + " & " + ChatColor.RED + ChatColor.BOLD + "FIRE"
@@ -246,7 +246,7 @@ public class MobKillListener implements Listener {
     private ItemStack createSigrismarrTrophy() {
         ItemStack trophy = new ItemStack(Material.BLAZE_ROD);
         ItemMeta meta = trophy.getItemMeta();
-        meta.setDisplayName(ChatColor.BLUE + "[ I ] " + ChatColor.AQUA + "Sigrismarr Trophy");
+        meta.setDisplayName(ChatColor.BLUE + "[ I ] " + ChatColor.AQUA + "Sigrosmar Trophy");
         meta.setLore(Arrays.asList(
                 ChatColor.GRAY + "Doubles gravekeeper bonuses for " + ChatColor.DARK_BLUE + ChatColor.BOLD + "WATER" +
                         ChatColor.GRAY + " & " + ChatColor.DARK_GREEN + ChatColor.BOLD + "WILD"
@@ -258,7 +258,7 @@ public class MobKillListener implements Listener {
     private ItemStack createMedusaTrophy() {
         ItemStack trophy = new ItemStack(Material.LAPIS_LAZULI);
         ItemMeta meta = trophy.getItemMeta();
-        meta.setDisplayName(ChatColor.BLUE + "[ I ] " + ChatColor.GREEN + "Medusa Trophy");
+        meta.setDisplayName(ChatColor.BLUE + "[ I ] " + ChatColor.GREEN + "M`Edara Trophy");
         meta.setLore(Arrays.asList(
                 ChatColor.GRAY + "Doubles gravekeeper bonuses for " + ChatColor.DARK_PURPLE + ChatColor.BOLD + "POISON" +
                         ChatColor.GRAY + " & " + ChatColor.DARK_GREEN + ChatColor.BOLD + "WILD"
@@ -270,7 +270,7 @@ public class MobKillListener implements Listener {
     private ItemStack createGorgaTrophy() {
         ItemStack trophy = new ItemStack(Material.RAW_COPPER);
         ItemMeta meta = trophy.getItemMeta();
-        meta.setDisplayName(ChatColor.BLUE + "[ I ] " + ChatColor.DARK_AQUA + "Gorga Trophy");
+        meta.setDisplayName(ChatColor.BLUE + "[ I ] " + ChatColor.DARK_AQUA + "Gorgra Trophy");
         meta.setLore(Arrays.asList(
                 ChatColor.GRAY + "Doubles gravekeeper bonuses for " + ChatColor.DARK_PURPLE + ChatColor.BOLD + "POISON" +
                         ChatColor.GRAY + " & " + ChatColor.DARK_BLUE + ChatColor.BOLD + "WATER"

@@ -4,6 +4,9 @@ import org.maks.graveKeeper.GraveKeeper;
 import org.maks.graveKeeper.PlayerData;
 import org.maks.graveKeeper.MobFamily;
 
+import com.zaxxer.hikari.HikariConfig;
+import com.zaxxer.hikari.HikariDataSource;
+
 import java.sql.*;
 import java.util.HashMap;
 import java.util.Map;
@@ -13,7 +16,7 @@ import java.util.logging.Level;
 public class DatabaseManager {
 
     private final GraveKeeper plugin;
-    private Connection connection;
+    private HikariDataSource dataSource;
     private final String host;
     private final int port;
     private final String database;
@@ -31,27 +34,36 @@ public class DatabaseManager {
 
     public boolean connect() {
         try {
-            if (connection != null && !connection.isClosed()) {
+            if (dataSource != null && !dataSource.isClosed()) {
                 return true;
             }
 
             synchronized (this) {
-                if (connection != null && !connection.isClosed()) {
+                if (dataSource != null && !dataSource.isClosed()) {
                     return true;
                 }
 
-                Class.forName("com.mysql.cj.jdbc.Driver");
-                connection = DriverManager.getConnection(
-                        "jdbc:mysql://" + host + ":" + port + "/" + database + "?useSSL=false&autoReconnect=true",
-                        username,
-                        password
-                );
+                HikariConfig config = new HikariConfig();
+                config.setJdbcUrl("jdbc:mysql://" + host + ":" + port + "/" + database + "?useSSL=false&autoReconnect=true");
+                config.setUsername(username);
+                config.setPassword(password);
+                config.setDriverClassName("com.mysql.cj.jdbc.Driver");
+                
+                // Connection pool settings
+                config.setMaximumPoolSize(20); // Increased for 30+ players - grave data access
+                config.setMinimumIdle(10); // Stable connections for grave retrieval
+                config.setConnectionTimeout(30000);
+                config.setIdleTimeout(600000);
+                config.setMaxLifetime(1800000);
+                config.setLeakDetectionThreshold(60000);
+                
+                dataSource = new HikariDataSource(config);
 
                 createTables();
-                plugin.getLogger().info("Successfully connected to MySQL database!");
+                plugin.getLogger().info("Successfully connected to MySQL database with HikariCP!");
                 return true;
             }
-        } catch (SQLException | ClassNotFoundException e) {
+        } catch (SQLException e) {
             plugin.getLogger().log(Level.SEVERE, "Could not connect to database!", e);
             return false;
         }
@@ -72,7 +84,8 @@ public class DatabaseManager {
                 "last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP" +
                 ");";
 
-        try (Statement statement = connection.createStatement()) {
+        try (Connection connection = dataSource.getConnection();
+             Statement statement = connection.createStatement()) {
             statement.execute(createStatsTable);
         }
 
@@ -86,7 +99,8 @@ public class DatabaseManager {
                 "INDEX idx_player (player_uuid)" +
                 ");";
 
-        try (Statement statement = connection.createStatement()) {
+        try (Connection connection = dataSource.getConnection();
+             Statement statement = connection.createStatement()) {
             statement.execute(createBossDropTable);
         }
     }
@@ -105,7 +119,8 @@ public class DatabaseManager {
                 "poison_kills = VALUES(poison_kills), " +
                 "trophy_item = VALUES(trophy_item);";
 
-        try (PreparedStatement statement = connection.prepareStatement(query)) {
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, data.getUuid().toString());
             statement.setString(2, data.getPlayerName());
             statement.setLong(3, data.getKills(MobFamily.UNDEAD));
@@ -125,7 +140,8 @@ public class DatabaseManager {
     public PlayerData loadPlayerData(UUID uuid, String playerName) {
         String query = "SELECT * FROM grave_keeper_stats WHERE uuid = ?";
 
-        try (PreparedStatement statement = connection.prepareStatement(query)) {
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, uuid.toString());
 
             try (ResultSet resultSet = statement.executeQuery()) {
@@ -160,7 +176,8 @@ public class DatabaseManager {
     public void recordBossDrop(UUID playerUuid, String bossName, String trophyType) {
         String query = "INSERT INTO grave_keeper_boss_drops (player_uuid, boss_name, trophy_type) VALUES (?, ?, ?)";
 
-        try (PreparedStatement statement = connection.prepareStatement(query)) {
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, playerUuid.toString());
             statement.setString(2, bossName);
             statement.setString(3, trophyType);
@@ -171,24 +188,16 @@ public class DatabaseManager {
     }
 
     public void closeConnection() {
-        try {
-            if (connection != null && !connection.isClosed()) {
-                connection.close();
-                plugin.getLogger().info("Database connection closed.");
-            }
-        } catch (SQLException e) {
-            plugin.getLogger().log(Level.SEVERE, "Error closing database connection", e);
+        if (dataSource != null && !dataSource.isClosed()) {
+            dataSource.close();
+            plugin.getLogger().info("Database connection pool closed.");
         }
     }
 
-    public Connection getConnection() {
-        try {
-            if (connection == null || connection.isClosed()) {
-                connect();
-            }
-        } catch (SQLException e) {
-            plugin.getLogger().log(Level.SEVERE, "Lost database connection", e);
+    public Connection getConnection() throws SQLException {
+        if (dataSource == null || dataSource.isClosed()) {
+            connect();
         }
-        return connection;
+        return dataSource.getConnection();
     }
 }

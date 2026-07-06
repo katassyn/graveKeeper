@@ -32,12 +32,36 @@ public class GUIListener implements Listener {
 
         Player player = (Player) event.getWhoClicked();
         PlayerData data = plugin.getPlayerDataManager().getPlayerData(player.getUniqueId());
-        
-        // Allow interaction with player's own inventory (bottom slots)
+
+        ClickType clickType = event.getClick();
+
+        // Always cancel shift-clicks to prevent items from being moved into GUI slots
+        if (clickType == ClickType.SHIFT_LEFT || clickType == ClickType.SHIFT_RIGHT) {
+            event.setCancelled(true);
+
+            // If shift-clicking from player inventory on a valid trophy, equip it
+            if (event.getClickedInventory() == player.getInventory()) {
+                ItemStack clickedItem = event.getCurrentItem();
+                if (clickedItem != null && clickedItem.getType() != Material.AIR) {
+                    if (plugin.getTrophyManager().isValidTrophy(clickedItem)) {
+                        handleTrophyEquipFromInventory(player, data, clickedItem, event.getSlot());
+                    } else {
+                        player.sendMessage(ChatColor.RED + "✗ This item is not a valid trophy!");
+                    }
+                }
+            }
+            // If shift-clicking on trophy slot, unequip it
+            else if (event.getSlot() == 13) {
+                handleTrophySlotClick(event, player, data);
+            }
+            return;
+        }
+
+        // Allow interaction with player's own inventory (bottom slots) for non-shift clicks
         if (event.getClickedInventory() == player.getInventory()) {
             return; // Don't cancel - allow normal inventory interaction
         }
-        
+
         // Cancel clicks on GUI slots (except trophy slot)
         event.setCancelled(true);
 
@@ -119,6 +143,40 @@ public class GUIListener implements Listener {
         }
     }
     
+    private void handleTrophyEquipFromInventory(Player player, PlayerData data, ItemStack trophyItem, int inventorySlot) {
+        ItemStack currentTrophy = data.getTrophy();
+
+        // Create new trophy (only take 1 item)
+        ItemStack newTrophy = trophyItem.clone();
+        newTrophy.setAmount(1);
+
+        // Equip new trophy
+        data.setTrophy(newTrophy);
+
+        // Remove 1 trophy from player's inventory
+        if (trophyItem.getAmount() > 1) {
+            trophyItem.setAmount(trophyItem.getAmount() - 1);
+        } else {
+            player.getInventory().setItem(inventorySlot, null);
+        }
+
+        // Return old trophy if there was one
+        if (currentTrophy != null) {
+            if (player.getInventory().addItem(currentTrophy).isEmpty()) {
+                player.sendMessage(ChatColor.GREEN + "✓ Trophy equipped successfully! Old trophy returned to inventory.");
+            } else {
+                // If inventory is full, drop the old trophy
+                player.getWorld().dropItemNaturally(player.getLocation(), currentTrophy);
+                player.sendMessage(ChatColor.GREEN + "✓ Trophy equipped successfully! Old trophy dropped (inventory full).");
+            }
+        } else {
+            player.sendMessage(ChatColor.GREEN + "✓ Trophy equipped successfully!");
+        }
+
+        plugin.getPlayerDataManager().savePlayerDataAsync(data);
+        refreshGUI(player);
+    }
+
     private void refreshGUI(Player player) {
         // Small delay to prevent flickering
         plugin.getServer().getScheduler().runTaskLater(plugin, () -> {

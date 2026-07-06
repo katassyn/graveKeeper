@@ -1,0 +1,302 @@
+# THE ODYSSEY OF SHADOWS - DUNGEON MOBS
+# Level 40 Dungeon - Shadow/Darkness Theme
+# Designed for players around level 45-50
+
+# =====================================
+# NORMAL MOBS
+# =====================================
+
+shadow_wisp:
+  Type: ZOMBIE
+  Display: '&lShadow Wisp &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 800
+  Damage: 120
+  Options:
+    FollowRange: 15
+    MovementSpeed: 0.3
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: odyssey-shadows
+  Group: odyssey-shadows
+  Disguise: VEX
+  Drops:
+    - mobs_t1_t2_drops
+    - t1_normal_elite_drops
+  Skills:
+    - skill{s=ShadowWhisper} @self ~onTimer:180
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+umbral_shade:
+  Type: ZOMBIE
+  Display: '&lUmbral Shade &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 950
+  Damage: 140
+  Options:
+    FollowRange: 15
+    MovementSpeed: 0.25
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: odyssey-shadows
+  Group: odyssey-shadows
+  Equipment:
+    - LEATHER_HELMET{Color=0,0,0} HEAD
+    - LEATHER_CHESTPLATE{Color=25,25,25} CHEST
+    - STONE_SWORD HAND
+  Drops:
+    - mobs_t1_t2_drops
+    - t1_normal_elite_drops
+  Skills:
+    - skill{s=UmbralDash} @self ~onTimer:160
+    - skill{s=ShadowBind} @self ~onTimer:200
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+void_stalker:
+  Type: ZOMBIE
+  Display: '&lVoid Stalker &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 1100
+  Damage: 160
+  Options:
+    FollowRange: 15
+    MovementSpeed: 0.28
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: odyssey-shadows
+  Group: odyssey-shadows
+  Equipment:
+    - CHAINMAIL_HELMET HEAD
+    - CHAINMAIL_CHESTPLATE CHEST
+    - CHAINMAIL_LEGGINGS LEGS
+    - IRON_SWORD HAND
+  Drops:
+    - mobs_t1_t2_drops
+    - t1_normal_elite_drops
+  Skills:
+    - skill{s=ShadowWhisper} @self ~onTimer:170
+    - skill{s=UmbralDash} @self ~onTimer:150
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+dark_wraith:
+  Type: ZOMBIE
+  Display: '&lDark Wraith &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 1250
+  Damage: 180
+  Options:
+    FollowRange: 15
+    MovementSpeed: 0.22
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: odyssey-shadows
+  Group: odyssey-shadows
+  Equipment:
+    - IRON_HELMET HEAD
+    - IRON_CHESTPLATE CHEST
+    - IRON_LEGGINGS LEGS
+    - IRON_BOOTS FEET
+    - DIAMOND_SWORD HAND
+  Drops:
+    - mobs_t1_t2_drops
+    - t1_normal_elite_drops
+  Skills:
+    - skill{s=ShadowBind} @self ~onTimer:190
+    - skill{s=ShadowWhisper} @self ~onTimer:160
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+# =====================================
+# ELITE MOBS
+# =====================================
+
+shadow_assassin:
+  Type: ZOMBIE
+  Display: '&e&lShadow Assassin&r &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 2200
+  Damage: 300
+  Options:
+    FollowRange: 20
+    MovementSpeed: 0.35
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: odyssey-shadows
+  Group: odyssey-shadows
+  Equipment:
+    - LEATHER_HELMET{Color=0,0,0} HEAD
+    - LEATHER_CHESTPLATE{Color=0,0,0} CHEST
+    - LEATHER_LEGGINGS{Color=25,25,25} LEGS
+    - LEATHER_BOOTS{Color=0,0,0} FEET
+    - DIAMOND_SWORD HAND
+  Drops:
+    - mobs_t1_t2_drops
+    - t1_normal_elite_drops
+  Skills:
+    - skill{s=VoidSurge} @self ~onTimer:220
+    - skill{s=UmbralDash} @self ~onTimer:130
+    - skill{s=ShadowBind} @self ~onTimer:180
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+umbral_wraith:
+  Type: ZOMBIE
+  Display: '&e&lUmbral Wraith&r &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 2500
+  Damage: 280
+  Options:
+    FollowRange: 20
+    MovementSpeed: 0.25
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: odyssey-shadows
+  Group: odyssey-shadows
+  Disguise: PHANTOM
+  Drops:
+    - mobs_t1_t2_drops
+    - t1_normal_elite_drops
+  Skills:
+    - skill{s=ShadowClone} @self ~onTimer:250
+    - skill{s=DarknessAura} @self ~onTimer:200
+    - skill{s=VoidSurge} @self ~onTimer:180
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+void_champion:
+  Type: ZOMBIE
+  Display: '&e&lVoid Champion&r &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 2800
+  Damage: 350
+  Options:
+    FollowRange: 20
+    MovementSpeed: 0.28
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: odyssey-shadows
+  Group: odyssey-shadows
+  Equipment:
+    - DIAMOND_HELMET HEAD
+    - DIAMOND_CHESTPLATE CHEST
+    - DIAMOND_LEGGINGS LEGS
+    - DIAMOND_BOOTS FEET
+    - NETHERITE_SWORD HAND
+  Drops:
+    - mobs_t1_t2_drops
+    - t1_normal_elite_drops
+  Skills:
+    - skill{s=DarknessAura} @self ~onTimer:200
+    - skill{s=VoidSurge} @self ~onTimer:160
+    - skill{s=ShadowClone} @self ~onTimer:280
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+# =====================================
+# MINI-BOSS
+# =====================================
+
+umbral_guardian:
+  Type: ZOMBIE
+  Display: '&5&lUmbral Guardian&r &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 8000
+  Damage: 500
+  Options:
+    FollowRange: 25
+    MovementSpeed: 0.2
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    KnockbackResistance: 0.6
+    Despawn: CHUNK
+  Faction: odyssey-shadows
+  Group: odyssey-shadows
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_BOOTS FEET
+    - NETHERITE_AXE HAND
+  Drops:
+    - mobs_t1_t2_drops
+    - t1_mini_boss_boss_drops
+  Skills:
+    - skill{s=UmbralStorm} @self ~onTimer:280
+    - skill{s=ShadowSanctuary} @self ~onTimer:400
+    - skill{s=DarknessAura} @self ~onTimer:150
+    - skill{s=VoidSurge} @self ~onTimer:120
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+# =====================================
+# MAIN BOSS
+# =====================================
+
+umbraxis_shadowlord:
+  Type: ZOMBIE
+  Display: '&4<&skull> &lUmbraxis, Lord of Eternal Shadows&r &4<&skull>'
+  Health: 25000
+  Damage: 800
+  BossBar:
+    Enabled: true
+    Title: '&8<&skull> Umbraxis, Shadowlord - <mob.hp{round=0}> <&skull>'
+    Color: BLACK
+    Style: SEGMENTED_12
+  Options:
+    FollowRange: 30
+    MovementSpeed: 0.25
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    KnockbackResistance: 0.8
+    Despawn: CHUNK
+  Faction: odyssey-shadows
+  Group: odyssey-shadows
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_BOOTS FEET
+    - NETHERITE_SWORD HAND
+  Drops:
+    - mobs_t1_t2_drops
+    - t1_mini_boss_boss_drops
+  Skills:
+    - skill{s=ShadowlordsWrath} @self ~onTimer:350
+    - skill{s=VoidRend} @self ~onTimer:200
+    - skill{s=ShadowArmy} @self ~onTimer:450
+    - skill{s=Eclipse} @self ~onTimer:400
+    - skill{s=UmbralStorm} @self ~onTimer:250
+    - skill{s=DarknessAura} @self ~onTimer:180
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat

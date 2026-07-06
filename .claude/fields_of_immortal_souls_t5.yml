@@ -1,0 +1,302 @@
+# FIELDS OF IMMORTAL SOULS - T5 DUNGEON MOBS
+# Level 85 Dungeon - Soul/Death Theme  
+# Designed for players around level 85-90
+
+# =====================================
+# NORMAL MOBS
+# =====================================
+
+wandering_soul:
+  Type: ZOMBIE
+  Display: '&lWandering Soul &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 6800
+  Damage: 650
+  Options:
+    FollowRange: 15
+    MovementSpeed: 0.28
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: immortal-souls
+  Group: immortal-souls
+  Disguise: PHANTOM
+  Drops:
+    - mobs_t5_drops
+    - t5_normal_elite_drops
+  Skills:
+    - skill{s=SoulDrain} @self ~onTimer:180
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+ethereal_specter:
+  Type: ZOMBIE
+  Display: '&lEthereal Specter &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 7600
+  Damage: 720
+  Options:
+    FollowRange: 15
+    MovementSpeed: 0.32
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: immortal-souls
+  Group: immortal-souls
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_SWORD HAND
+  Drops:
+    - mobs_t5_drops
+    - t5_normal_elite_drops
+  Skills:
+    - skill{s=SpectralAssault} @self ~onTimer:160
+    - skill{s=SoulDrain} @self ~onTimer:200
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+immortal_wraith:
+  Type: ZOMBIE
+  Display: '&lImmortal Wraith &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 8800
+  Damage: 800
+  Options:
+    FollowRange: 15
+    MovementSpeed: 0.24
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: immortal-souls
+  Group: immortal-souls
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_AXE HAND
+  Drops:
+    - mobs_t5_drops
+    - t5_normal_elite_drops
+  Skills:
+    - skill{s=DeathCurse} @self ~onTimer:170
+    - skill{s=SpectralAssault} @self ~onTimer:190
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+soul_reaper:
+  Type: ZOMBIE
+  Display: '&lSoul Reaper &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 10000
+  Damage: 880
+  Options:
+    FollowRange: 15
+    MovementSpeed: 0.26
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: immortal-souls
+  Group: immortal-souls
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_BOOTS FEET
+    - NETHERITE_SWORD HAND
+  Drops:
+    - mobs_t5_drops
+    - t5_normal_elite_drops
+  Skills:
+    - skill{s=SoulDrain} @self ~onTimer:150
+    - skill{s=DeathCurse} @self ~onTimer:180
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+# =====================================
+# ELITE MOBS
+# =====================================
+
+harbinger_of_death:
+  Type: ZOMBIE
+  Display: '&e&lHarbinger of Death&r &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 16000
+  Damage: 1200
+  Options:
+    FollowRange: 20
+    MovementSpeed: 0.3
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: immortal-souls
+  Group: immortal-souls
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_BOOTS FEET
+    - NETHERITE_SWORD HAND
+  Drops:
+    - mobs_t5_drops
+    - t5_normal_elite_drops
+  Skills:
+    - skill{s=SoulStorm} @self ~onTimer:220
+    - skill{s=SpectralAssault} @self ~onTimer:160
+    - skill{s=SoulDrain} @self ~onTimer:140
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+eternal_guardian:
+  Type: ZOMBIE
+  Display: '&e&lEternal Guardian&r &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 18000
+  Damage: 1100
+  Options:
+    FollowRange: 20
+    MovementSpeed: 0.25
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: immortal-souls
+  Group: immortal-souls
+  Disguise: WITHER_SKELETON
+  Drops:
+    - mobs_t5_drops
+    - t5_normal_elite_drops
+  Skills:
+    - skill{s=SoulArmy} @self ~onTimer:280
+    - skill{s=SoulStorm} @self ~onTimer:200
+    - skill{s=DeathCurse} @self ~onTimer:150
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+immortal_lich:
+  Type: ZOMBIE
+  Display: '&e&lImmortal Lich&r &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 20000
+  Damage: 1300
+  Options:
+    FollowRange: 20
+    MovementSpeed: 0.27
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: immortal-souls
+  Group: immortal-souls
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_BOOTS FEET
+    - NETHERITE_AXE HAND
+  Drops:
+    - mobs_t5_drops
+    - t5_normal_elite_drops
+  Skills:
+    - skill{s=SoulArmy} @self ~onTimer:250
+    - skill{s=SoulStorm} @self ~onTimer:180
+    - skill{s=SpectralAssault} @self ~onTimer:160
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+# =====================================
+# MINI-BOSS
+# =====================================
+
+thanatos_avatar:
+  Type: ZOMBIE
+  Display: '&5&lThanatos Avatar&r &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 50000
+  Damage: 1800
+  Options:
+    FollowRange: 25
+    MovementSpeed: 0.2
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    KnockbackResistance: 0.8
+    Despawn: CHUNK
+  Faction: immortal-souls
+  Group: immortal-souls
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_BOOTS FEET
+    - NETHERITE_AXE HAND
+  Drops:
+    - mobs_t5_drops
+    - t5_mini_boss_boss_drops
+  Skills:
+    - skill{s=DeathsEmbrace} @self ~onTimer:280
+    - skill{s=SoulHarvest} @self ~onTimer:400
+    - skill{s=SoulStorm} @self ~onTimer:180
+    - skill{s=SoulArmy} @self ~onTimer:200
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+# =====================================
+# MAIN BOSS
+# =====================================
+
+hades_lord_of_underworld:
+  Type: ZOMBIE
+  Display: '&4<&skull> &lHades, Lord of the Underworld&r &4<&skull>'
+  Health: 100000
+  Damage: 2200
+  BossBar:
+    Enabled: true
+    Title: '&8<&skull> Hades, Lord of Underworld - <mob.hp{round=0}> <&skull>'
+    Color: RED
+    Style: SEGMENTED_12
+  Options:
+    FollowRange: 30
+    MovementSpeed: 0.25
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    KnockbackResistance: 0.9
+    Despawn: CHUNK
+  Faction: immortal-souls
+  Group: immortal-souls
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_BOOTS FEET
+    - NETHERITE_SWORD HAND
+  Drops:
+    - mobs_t5_drops
+    - t5_mini_boss_boss_drops
+  Skills:
+    - skill{s=HadesWrath} @self ~onTimer:350
+    - skill{s=DeathsEmbrace} @self ~onTimer:250
+    - skill{s=SoulHarvest} @self ~onTimer:400
+    - skill{s=UnderworldRealm} @self ~onTimer:300
+    - skill{s=SoulArmy} @self ~onTimer:280
+    - skill{s=SoulStorm} @self ~onTimer:180
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat

@@ -14,6 +14,11 @@ commands:
     usage: /grave_keeper
     permission: gravekeeper.use
     aliases: [gk, gravekeeper]
+  thread_weaving:
+    description: Opens the Thread Weaving GUI to add/remove thread protection to armor
+    usage: /thread_weaving
+    permission: gravekeeper.threadweaving
+    aliases: [tw, threadweaving]
 
 permissions:
   gravekeeper.*:
@@ -21,8 +26,12 @@ permissions:
     children:
       gravekeeper.use: true
       gravekeeper.admin: true
+      gravekeeper.threadweaving: true
   gravekeeper.use:
     description: Allows player to use the grave_keeper command and GUI
+    default: false
+  gravekeeper.threadweaving:
+    description: Allows player to use thread weaving features
     default: false
   gravekeeper.admin:
     description: Allows access to administrative commands like reload

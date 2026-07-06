@@ -21,6 +21,7 @@ public final class GraveKeeper extends JavaPlugin {
     private PlayerDataManager playerDataManager;
     private TrophyManager trophyManager;
     private MobFamilyManager mobFamilyManager;
+    private ThreadEssenceManager threadEssenceManager;
     private MythicBukkit mythicBukkit;
     private GraveKeeperGUI graveKeeperGUI;
 
@@ -49,17 +50,23 @@ public final class GraveKeeper extends JavaPlugin {
         mobFamilyManager = new MobFamilyManager(this);
         playerDataManager = new PlayerDataManager(this);
         trophyManager = new TrophyManager(this);
+        threadEssenceManager = new ThreadEssenceManager(this);
         graveKeeperGUI = new GraveKeeperGUI(this);
 
         // Register listeners
         getServer().getPluginManager().registerEvents(new MobKillListener(this), this);
         getServer().getPluginManager().registerEvents(new DamageHandler(this), this);
         getServer().getPluginManager().registerEvents(new GUIListener(this), this);
+        getServer().getPluginManager().registerEvents(new ThreadWeavingListener(this), this);
 
         // Register command and tab completer
         GraveKeeperCommand commandExecutor = new GraveKeeperCommand(this);
         getCommand("grave_keeper").setExecutor(commandExecutor);
         getCommand("grave_keeper").setTabCompleter(commandExecutor);
+
+        // Register thread weaving command
+        ThreadWeavingCommand threadWeavingCommand = new ThreadWeavingCommand(this);
+        getCommand("thread_weaving").setExecutor(threadWeavingCommand);
 
         getLogger().info("GraveKeeper has been enabled successfully!");
     }
@@ -125,5 +132,9 @@ public final class GraveKeeper extends JavaPlugin {
 
     public GraveKeeperGUI getGraveKeeperGUI() {
         return graveKeeperGUI;
+    }
+
+    public ThreadEssenceManager getThreadEssenceManager() {
+        return threadEssenceManager;
     }
 }

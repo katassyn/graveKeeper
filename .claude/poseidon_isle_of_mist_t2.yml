@@ -1,0 +1,297 @@
+# POSEIDON ISLE OF MIST - T2 DUNGEON MOBS
+# Level 50 Dungeon - Ocean/Water Theme
+# Designed for players around level 50-55
+
+# =====================================
+# NORMAL MOBS
+# =====================================
+
+aquatic_guardian:
+  Type: ZOMBIE
+  Display: '&lAquatic Guardian &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 1200
+  Damage: 180
+  Options:
+    FollowRange: 15
+    MovementSpeed: 0.25
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: poseidon-isle
+  Group: poseidon-isle
+  Equipment:
+    - LEATHER_HELMET{Color=0,100,200} HEAD
+    - LEATHER_CHESTPLATE{Color=0,150,255} CHEST
+    - IRON_SWORD HAND
+  Drops:
+    - mobs_t1_t2_drops
+    - t2_normal_elite_drops
+  Skills:
+    - skill{s=AquaStrike} @self ~onTimer:180
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+sea_wraith:
+  Type: ZOMBIE
+  Display: '&lSea Wraith &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 1400
+  Damage: 200
+  Options:
+    FollowRange: 15
+    MovementSpeed: 0.3
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: poseidon-isle
+  Group: poseidon-isle
+  Disguise: DROWNED
+  Drops:
+    - mobs_t1_t2_drops
+    - t2_normal_elite_drops
+  Skills:
+    - skill{s=TidalWave} @self ~onTimer:160
+    - skill{s=AquaStrike} @self ~onTimer:200
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+coral_defender:
+  Type: ZOMBIE
+  Display: '&lCoral Defender &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 1600
+  Damage: 220
+  Options:
+    FollowRange: 15
+    MovementSpeed: 0.22
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: poseidon-isle
+  Group: poseidon-isle
+  Equipment:
+    - CHAINMAIL_HELMET HEAD
+    - CHAINMAIL_CHESTPLATE CHEST
+    - CHAINMAIL_LEGGINGS LEGS
+    - DIAMOND_SWORD HAND
+  Drops:
+    - mobs_t1_t2_drops
+    - t2_normal_elite_drops
+  Skills:
+    - skill{s=CoralSpikes} @self ~onTimer:170
+    - skill{s=TidalWave} @self ~onTimer:190
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+abyssal_hunter:
+  Type: ZOMBIE
+  Display: '&lAbyssal Hunter &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 1800
+  Damage: 240
+  Options:
+    FollowRange: 15
+    MovementSpeed: 0.28
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: poseidon-isle
+  Group: poseidon-isle
+  Equipment:
+    - IRON_HELMET HEAD
+    - IRON_CHESTPLATE CHEST
+    - IRON_LEGGINGS LEGS
+    - IRON_BOOTS FEET
+    - TRIDENT HAND
+  Drops:
+    - mobs_t1_t2_drops
+    - t2_normal_elite_drops
+  Skills:
+    - skill{s=AquaStrike} @self ~onTimer:150
+    - skill{s=CoralSpikes} @self ~onTimer:180
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+# =====================================
+# ELITE MOBS
+# =====================================
+
+poseidons_champion:
+  Type: ZOMBIE
+  Display: '&e&lPoseidons Champion&r &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 3200
+  Damage: 400
+  Options:
+    FollowRange: 20
+    MovementSpeed: 0.3
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: poseidon-isle
+  Group: poseidon-isle
+  Equipment:
+    - DIAMOND_HELMET HEAD
+    - DIAMOND_CHESTPLATE CHEST
+    - DIAMOND_LEGGINGS LEGS
+    - DIAMOND_BOOTS FEET
+    - TRIDENT HAND
+  Drops:
+    - mobs_t1_t2_drops
+    - t2_normal_elite_drops
+  Skills:
+    - skill{s=OceanWrath} @self ~onTimer:220
+    - skill{s=TidalWave} @self ~onTimer:160
+    - skill{s=AquaStrike} @self ~onTimer:140
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+tidal_leviathan:
+  Type: ZOMBIE
+  Display: '&e&lTidal Leviathan&r &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 3600
+  Damage: 380
+  Options:
+    FollowRange: 20
+    MovementSpeed: 0.25
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: poseidon-isle
+  Group: poseidon-isle
+  Disguise: ELDER_GUARDIAN
+  Drops:
+    - mobs_t1_t2_drops
+    - t2_normal_elite_drops
+  Skills:
+    - skill{s=AquaSummon} @self ~onTimer:280
+    - skill{s=OceanWrath} @self ~onTimer:200
+    - skill{s=CoralSpikes} @self ~onTimer:150
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+depths_warden:
+  Type: ZOMBIE
+  Display: '&e&lDepths Warden&r &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 4000
+  Damage: 420
+  Options:
+    FollowRange: 20
+    MovementSpeed: 0.27
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: poseidon-isle
+  Group: poseidon-isle
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_BOOTS FEET
+    - NETHERITE_SWORD HAND
+  Drops:
+    - mobs_t1_t2_drops
+    - t2_normal_elite_drops
+  Skills:
+    - skill{s=AquaSummon} @self ~onTimer:250
+    - skill{s=OceanWrath} @self ~onTimer:180
+    - skill{s=TidalWave} @self ~onTimer:160
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+# =====================================
+# MINI-BOSS
+# =====================================
+
+kraken_spawn:
+  Type: ZOMBIE
+  Display: '&5&lKraken Spawn&r &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 12000
+  Damage: 650
+  Options:
+    FollowRange: 25
+    MovementSpeed: 0.2
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    KnockbackResistance: 0.7
+    Despawn: CHUNK
+  Faction: poseidon-isle
+  Group: poseidon-isle
+  Disguise: SQUID
+  Drops:
+    - mobs_t1_t2_drops
+    - t2_mini_boss_boss_drops
+  Skills:
+    - skill{s=AbyssalTentacles} @self ~onTimer:280
+    - skill{s=TidalBarrier} @self ~onTimer:400
+    - skill{s=OceanWrath} @self ~onTimer:180
+    - skill{s=AquaSummon} @self ~onTimer:200
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+# =====================================
+# MAIN BOSS
+# =====================================
+
+poseidon_sea_lord:
+  Type: ZOMBIE
+  Display: '&4<&skull> &lPoseidon, Lord of the Seven Seas&r &4<&skull>'
+  Health: 35000
+  Damage: 1000
+  BossBar:
+    Enabled: true
+    Title: '&b<&skull> Poseidon, Sea Lord - <mob.hp{round=0}> <&skull>'
+    Color: BLUE
+    Style: SEGMENTED_12
+  Options:
+    FollowRange: 30
+    MovementSpeed: 0.25
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    KnockbackResistance: 0.8
+    Despawn: CHUNK
+  Faction: poseidon-isle
+  Group: poseidon-isle
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_BOOTS FEET
+    - TRIDENT HAND
+  Drops:
+    - mobs_t1_t2_drops
+    - t2_mini_boss_boss_drops
+  Skills:
+    - skill{s=PoseidonsWrath} @self ~onTimer:350
+    - skill{s=AbyssalTentacles} @self ~onTimer:250
+    - skill{s=TidalBarrier} @self ~onTimer:400
+    - skill{s=OceanStorm} @self ~onTimer:300
+    - skill{s=AquaSummon} @self ~onTimer:280
+    - skill{s=TidalWave} @self ~onTimer:180
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat

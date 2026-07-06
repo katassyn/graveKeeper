@@ -116,22 +116,31 @@ public class PlayerData {
         // Map trophy names to their applicable families
         switch (family) {
             case FIRE:
-                return cleanName.contains("grimmag") || cleanName.contains("herald");
+                return cleanName.contains("grimmor") || cleanName.contains("grimmag") ||
+                       cleanName.contains("harbinger") || cleanName.contains("herald");
             case UNDEAD:
-                return cleanName.contains("grimmag") || cleanName.contains("heredur") || 
-                       cleanName.contains("khalys") || cleanName.contains("mortis");
+                return cleanName.contains("grimmor") || cleanName.contains("grimmag") ||
+                       cleanName.contains("heredorn") || cleanName.contains("heredur") ||
+                       cleanName.contains("kalith") || cleanName.contains("khalys") ||
+                       cleanName.contains("mortrix") || cleanName.contains("mortis");
             case WATER:
-                return cleanName.contains("heredur") || cleanName.contains("sigrismarr") || 
-                       cleanName.contains("gorga");
+                return cleanName.contains("heredorn") || cleanName.contains("heredur") ||
+                       cleanName.contains("sigrosmar") || cleanName.contains("sigrismarr") ||
+                       cleanName.contains("gorgra") || cleanName.contains("gorga");
             case WILD:
-                return cleanName.contains("arachna") || cleanName.contains("bearach") || 
-                       cleanName.contains("sigrismarr") || cleanName.contains("medusa");
+                return cleanName.contains("araksha") || cleanName.contains("arachna") ||
+                       cleanName.contains("bearok") || cleanName.contains("bearach") ||
+                       cleanName.contains("sigrosmar") || cleanName.contains("sigrismarr") ||
+                       cleanName.contains("m`edara") || cleanName.contains("medusa");
             case POISON:
-                return cleanName.contains("arachna") || cleanName.contains("bearach") || 
-                       cleanName.contains("medusa") || cleanName.contains("gorga");
+                return cleanName.contains("araksha") || cleanName.contains("arachna") ||
+                       cleanName.contains("bearok") || cleanName.contains("bearach") ||
+                       cleanName.contains("m`edara") || cleanName.contains("medusa") ||
+                       cleanName.contains("gorgra") || cleanName.contains("gorga");
             case SHADOW:
-                return cleanName.contains("khalys") || cleanName.contains("mortis") || 
-                       cleanName.contains("herald");
+                return cleanName.contains("kalith") || cleanName.contains("khalys") ||
+                       cleanName.contains("mortrix") || cleanName.contains("mortis") ||
+                       cleanName.contains("harbinger") || cleanName.contains("herald");
             default:
                 return false;
         }

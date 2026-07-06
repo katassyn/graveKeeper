@@ -1,0 +1,306 @@
+# MOUNT OLYMPUS - T3 DUNGEON MOBS
+# Level 65 Dungeon - Divine/Lightning Theme
+# Designed for players around level 65-70
+
+# =====================================
+# NORMAL MOBS
+# =====================================
+
+celestial_sentinel:
+  Type: ZOMBIE
+  Display: '&lCelestial Sentinel &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 2200
+  Damage: 280
+  Options:
+    FollowRange: 15
+    MovementSpeed: 0.25
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: mount-olympus
+  Group: mount-olympus
+  Equipment:
+    - GOLDEN_HELMET HEAD
+    - GOLDEN_CHESTPLATE CHEST
+    - GOLDEN_SWORD HAND
+  Drops:
+    - mobs_t3_t4_drops
+    - t3_normal_elite_drops
+  Skills:
+    - skill{s=DivineStrike} @self ~onTimer:180
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+olympian_guard:
+  Type: ZOMBIE
+  Display: '&lOlympian Guard &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 2600
+  Damage: 320
+  Options:
+    FollowRange: 15
+    MovementSpeed: 0.3
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: mount-olympus
+  Group: mount-olympus
+  Equipment:
+    - IRON_HELMET HEAD
+    - IRON_CHESTPLATE CHEST
+    - IRON_LEGGINGS LEGS
+    - DIAMOND_SWORD HAND
+  Drops:
+    - mobs_t3_t4_drops
+    - t3_normal_elite_drops
+  Skills:
+    - skill{s=LightningBolt} @self ~onTimer:160
+    - skill{s=DivineStrike} @self ~onTimer:200
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+divine_herald:
+  Type: ZOMBIE
+  Display: '&lDivine Herald &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 3000
+  Damage: 360
+  Options:
+    FollowRange: 15
+    MovementSpeed: 0.22
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: mount-olympus
+  Group: mount-olympus
+  Equipment:
+    - DIAMOND_HELMET HEAD
+    - DIAMOND_CHESTPLATE CHEST
+    - DIAMOND_LEGGINGS LEGS
+    - NETHERITE_SWORD HAND
+  Drops:
+    - mobs_t3_t4_drops
+    - t3_normal_elite_drops
+  Skills:
+    - skill{s=DivineShield} @self ~onTimer:170
+    - skill{s=LightningBolt} @self ~onTimer:190
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+storm_bringer:
+  Type: ZOMBIE
+  Display: '&lStorm Bringer &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 3400
+  Damage: 400
+  Options:
+    FollowRange: 15
+    MovementSpeed: 0.28
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: mount-olympus
+  Group: mount-olympus
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_BOOTS FEET
+    - NETHERITE_AXE HAND
+  Drops:
+    - mobs_t3_t4_drops
+    - t3_normal_elite_drops
+  Skills:
+    - skill{s=DivineStrike} @self ~onTimer:150
+    - skill{s=DivineShield} @self ~onTimer:180
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+# =====================================
+# ELITE MOBS
+# =====================================
+
+zeus_champion:
+  Type: ZOMBIE
+  Display: '&e&lZeus Champion&r &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 5800
+  Damage: 600
+  Options:
+    FollowRange: 20
+    MovementSpeed: 0.3
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: mount-olympus
+  Group: mount-olympus
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_BOOTS FEET
+    - NETHERITE_SWORD HAND
+  Drops:
+    - mobs_t3_t4_drops
+    - t3_normal_elite_drops
+  Skills:
+    - skill{s=ThunderStorm} @self ~onTimer:220
+    - skill{s=LightningBolt} @self ~onTimer:160
+    - skill{s=DivineStrike} @self ~onTimer:140
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+divine_arbiter:
+  Type: ZOMBIE
+  Display: '&e&lDivine Arbiter&r &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 6400
+  Damage: 560
+  Options:
+    FollowRange: 20
+    MovementSpeed: 0.25
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: mount-olympus
+  Group: mount-olympus
+  Disguise: WITHER_SKELETON
+  Drops:
+    - mobs_t3_t4_drops
+    - t3_normal_elite_drops
+  Skills:
+    - skill{s=DivineSummon} @self ~onTimer:280
+    - skill{s=ThunderStorm} @self ~onTimer:200
+    - skill{s=DivineShield} @self ~onTimer:150
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+olympian_warlord:
+  Type: ZOMBIE
+  Display: '&e&lOlympian Warlord&r &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 7200
+  Damage: 640
+  Options:
+    FollowRange: 20
+    MovementSpeed: 0.27
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+  Faction: mount-olympus
+  Group: mount-olympus
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_BOOTS FEET
+    - NETHERITE_AXE HAND
+  Drops:
+    - mobs_t3_t4_drops
+    - t3_normal_elite_drops
+  Skills:
+    - skill{s=DivineSummon} @self ~onTimer:250
+    - skill{s=ThunderStorm} @self ~onTimer:180
+    - skill{s=LightningBolt} @self ~onTimer:160
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+# =====================================
+# MINI-BOSS
+# =====================================
+
+divine_colossus:
+  Type: ZOMBIE
+  Display: '&5&lDivine Colossus&r &r&r&7[&c<caster.hp{round=1}>&7/&c<caster.mhp>&7] &4<&heart>'
+  Health: 20000
+  Damage: 900
+  Options:
+    FollowRange: 25
+    MovementSpeed: 0.2
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    KnockbackResistance: 0.7
+    Despawn: CHUNK
+  Faction: mount-olympus
+  Group: mount-olympus
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_BOOTS FEET
+    - NETHERITE_AXE HAND
+  Drops:
+    - mobs_t3_t4_drops
+    - t3_mini_boss_boss_drops
+  Skills:
+    - skill{s=OlympianJudgment} @self ~onTimer:280
+    - skill{s=DivineBarrier} @self ~onTimer:400
+    - skill{s=ThunderStorm} @self ~onTimer:180
+    - skill{s=DivineSummon} @self ~onTimer:200
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat
+
+# =====================================
+# MAIN BOSS
+# =====================================
+
+zeus_king_of_gods:
+  Type: ZOMBIE
+  Display: '&4<&skull> &lZeus, King of the Gods&r &4<&skull>'
+  Health: 50000
+  Damage: 1200
+  BossBar:
+    Enabled: true
+    Title: '&e<&skull> Zeus, King of Gods - <mob.hp{round=0}> <&skull>'
+    Color: YELLOW
+    Style: SEGMENTED_12
+  Options:
+    FollowRange: 30
+    MovementSpeed: 0.25
+    ShowHealth: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    KnockbackResistance: 0.8
+    Despawn: CHUNK
+  Faction: mount-olympus
+  Group: mount-olympus
+  Equipment:
+    - NETHERITE_HELMET HEAD
+    - NETHERITE_CHESTPLATE CHEST
+    - NETHERITE_LEGGINGS LEGS
+    - NETHERITE_BOOTS FEET
+    - NETHERITE_SWORD HAND
+  Drops:
+    - mobs_t3_t4_drops
+    - t3_mini_boss_boss_drops
+  Skills:
+    - skill{s=ZeusWrath} @self ~onTimer:350
+    - skill{s=OlympianJudgment} @self ~onTimer:250
+    - skill{s=DivineBarrier} @self ~onTimer:400
+    - skill{s=LightningStorm} @self ~onTimer:300
+    - skill{s=DivineSummon} @self ~onTimer:280
+    - skill{s=ThunderStorm} @self ~onTimer:180
+    - setname{name="<caster.name>";delay=2} @self ~onDamaged
+    - setname{name="<caster.name>";delay=2} @self ~onTimer:10 ?incombat

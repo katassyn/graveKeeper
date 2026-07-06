@@ -5,6 +5,7 @@ import io.lumine.mythic.api.mobs.MythicMob;
 import io.lumine.mythic.bukkit.BukkitAdapter;
 import io.lumine.mythic.bukkit.MythicBukkit;
 import io.lumine.mythic.core.mobs.ActiveMob;
+import org.bukkit.ChatColor;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -12,6 +13,8 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.maks.graveKeeper.GraveKeeper;
 import org.maks.graveKeeper.MobFamily;
 import org.maks.graveKeeper.PlayerData;
@@ -97,22 +100,79 @@ public class DamageHandler implements Listener {
             return;
         }
 
-        // Calculate damage reduction
+        // Calculate damage reduction from knowledge
         PlayerData playerData = plugin.getPlayerDataManager().getPlayerData(player.getUniqueId());
-        double maxReduction = 0.0;
+        double maxKnowledgeReduction = 0.0;
 
         for (MobFamily family : families) {
             double reduction = playerData.calculateBonus(family, false);
+            if (reduction > maxKnowledgeReduction) {
+                maxKnowledgeReduction = reduction;
+            }
+        }
+
+        // Calculate thread weaving protection
+        double threadWeavingReduction = calculateThreadWeavingReduction(player, families);
+
+        // Apply total damage reduction
+        double totalReduction = maxKnowledgeReduction + threadWeavingReduction;
+        if (totalReduction > 0) {
+            double originalDamage = event.getDamage();
+            double newDamage = originalDamage * (1 - totalReduction);
+            event.setDamage(newDamage);
+        }
+    }
+
+    private double calculateThreadWeavingReduction(Player player, Set<MobFamily> attackerFamilies) {
+        double maxReduction = 0.0;
+
+        // Check chestplate
+        ItemStack chestplate = player.getInventory().getChestplate();
+        if (chestplate != null) {
+            double reduction = getThreadWeavingReduction(chestplate, attackerFamilies);
             if (reduction > maxReduction) {
                 maxReduction = reduction;
             }
         }
 
-        // Apply damage reduction
-        if (maxReduction > 0) {
-            double originalDamage = event.getDamage();
-            double newDamage = originalDamage * (1 - maxReduction);
-            event.setDamage(newDamage);
+        // Check leggings
+        ItemStack leggings = player.getInventory().getLeggings();
+        if (leggings != null) {
+            double reduction = getThreadWeavingReduction(leggings, attackerFamilies);
+            if (reduction > maxReduction) {
+                maxReduction = reduction;
+            }
         }
+
+        return maxReduction;
+    }
+
+    private double getThreadWeavingReduction(ItemStack armor, Set<MobFamily> attackerFamilies) {
+        ItemMeta meta = armor.getItemMeta();
+        if (meta == null || !meta.hasLore()) {
+            return 0.0;
+        }
+
+        for (String line : meta.getLore()) {
+            String stripped = ChatColor.stripColor(line).toLowerCase();
+            if (stripped.contains("thread weaving:")) {
+                // Parse the thread weaving line
+                // Format: "Thread Weaving: <Type> <Percentage>"
+                for (MobFamily family : attackerFamilies) {
+                    if (stripped.contains(family.name().toLowerCase())) {
+                        // Extract percentage
+                        if (stripped.contains("5%")) {
+                            return 0.05; // 5% reduction
+                        } else if (stripped.contains("3%")) {
+                            return 0.03; // 3% reduction
+                        } else if (stripped.contains("2%")) {
+                            return 0.02; // 2% reduction
+                        }
+                    }
+                }
+            }
+        }
+
+        return 0.0;
     }
 }

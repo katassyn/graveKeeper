@@ -11,17 +11,18 @@ import java.util.List;
 public class TrophyManager {
 
     private final GraveKeeper plugin;
+    // Support both legacy and updated trophy names
     private final List<String> validTrophyNames = Arrays.asList(
-            "Grimmag Trophy",
-            "Arachna Trophy",
-            "King Heredur Trophy",
-            "Bearach Trophy",
-            "Khalys Trophy",
-            "Mortis Trophy",
-            "Herald Trophy",
-            "Sigrismarr Trophy",
-            "Medusa Trophy",
-            "Gorga Trophy"
+            "Grimmor Trophy", "Grimmag Trophy",
+            "Araksha Trophy", "Arachna Trophy",
+            "King Heredorn Trophy", "King Heredur Trophy",
+            "Bearok Trophy", "Bearach Trophy",
+            "Kalith Trophy", "Khalys Trophy",
+            "Mortrix Trophy", "Mortis Trophy",
+            "Harbinger Trophy", "Herald Trophy",
+            "Sigrosmar Trophy", "Sigrismarr Trophy",
+            "M`Edara Trophy", "Medusa Trophy",
+            "Gorgra Trophy", "Gorga Trophy"
     );
 
     public TrophyManager(GraveKeeper plugin) {
